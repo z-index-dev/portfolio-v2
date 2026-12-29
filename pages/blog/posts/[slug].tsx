@@ -48,6 +48,7 @@ const PostContainer = styled(Box)(({ theme }) => ({
 }));
 
 const Post = ({ code, frontmatter }: PostProps) => {
+  // getMDXComponent compiles the post into a component; memoized per post
   const PostComponent = useMemo(() => getMDXComponent(code), [code]);
 
   return (
@@ -87,6 +88,7 @@ const Post = ({ code, frontmatter }: PostProps) => {
         </Stack>
         <Divider />
         <PostContainer>
+          {/* eslint-disable-next-line react-hooks/static-components -- memoized per post */}
           <PostComponent components={{ BlogImage, Caption }} />
         </PostContainer>
       </Container>
